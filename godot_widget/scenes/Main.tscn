@@ -1,0 +1,87 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/widget_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" path="res://shaders/white_key.gdshader" id="2_shd"]
+[ext_resource type="Texture2D" path="res://assets/pikachu_ramen.png" id="3_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_key"]
+shader = ExtResource("2_shd")
+shader_parameter/threshold = 0.94
+shader_parameter/softness = 0.05
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctrl")
+
+[node name="CardPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Stage" type="Control" parent="CardPanel/VBox"]
+custom_minimum_size = Vector2(230, 196)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SpeedHalo" type="ColorRect" parent="CardPanel/VBox/Stage"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AvatarPivot" type="Node2D" parent="CardPanel/VBox/Stage"]
+position = Vector2(115, 102)
+
+[node name="PikachuSprite" type="Sprite2D" parent="CardPanel/VBox/Stage/AvatarPivot"]
+material = SubResource("ShaderMaterial_key")
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_tex")
+
+[node name="HudRow" type="HBoxContainer" parent="CardPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MetaCol" type="VBoxContainer" parent="CardPanel/VBox/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="SpeedBar" type="ProgressBar" parent="CardPanel/VBox/HudRow/MetaCol"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="CardPanel/VBox/HudRow/MetaCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "IDLE · READY"
+
+[node name="ContextMenu" type="PopupMenu" parent="."]

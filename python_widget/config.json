@@ -1,0 +1,12 @@
+{
+  "theme": "ramen_cream",
+  "sensitivity": 1.0,
+  "sound_enabled": true,
+  "sound_profile": "mechanical",
+  "always_on_top": true,
+  "window_size": [260, 270],
+  "idle_timeout_sec": 1.6,
+  "active_fps": 60,
+  "idle_wait_ms": 250,
+  "react_on_key_repeat": false
+}

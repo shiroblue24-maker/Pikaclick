@@ -1,0 +1,6 @@
+{
+  "name": "PikaPulse Studio",
+  "description": "Interactive desktop typing companion simulator and Python + Pygame widget core with global keyboard listener, adjustable sensitivity, theme customization, and low-latency sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
